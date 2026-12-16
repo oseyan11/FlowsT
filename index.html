@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr" class="w-full h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flow</title>
+  
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0F0E17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./style.css?v=17">
+  
+  <!-- Icons (Phosphor Icons for sleek look) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-[#0F0E17] text-white overflow-hidden w-full h-[100dvh] antialiased font-sans flex justify-center">
+  <div id="app-container" class="w-full h-full max-w-[430px] relative overflow-hidden bg-[#0F0E17]">
+    
+    <!-- Onboarding Screen -->
+    <div id="onboarding" class="absolute inset-0 z-50 bg-[#0F0E17] flex flex-col pt-20 pb-10 px-6 transition-transform duration-500 transform translate-y-0 hidden">
+      <div class="flex-1 overflow-y-auto hide-scrollbar">
+        <img src="./icons/logo.svg" alt="Flow" class="h-20 mx-auto mb-4">
+        <p class="text-center text-white/70 mb-10">Seni önemseyen haberler.</p>
+        
+        <p class="text-sm text-white/50 mb-4 px-2">İlgilendiğin konuları seç (en az 2):</p>
+        <div id="category-grid" class="flex flex-wrap gap-3">
+          <!-- Categories will be injected here -->
+        </div>
+      </div>
+      <button id="start-btn" class="btn-primary btn-white w-full opacity-50 cursor-not-allowed transition-opacity duration-300" disabled>
+        Başla
+      </button>
+    </div>
+
+    <!-- HOME SCREEN - Liste görünümü -->
+    <div id="home-screen" class="hidden overflow-y-auto pb-20 bg-[#0F0E17] absolute inset-0 z-20">
+      <!-- Üst başlık -->
+      <div class="px-5 pt-12 pb-4 bg-[#0F0E17]">
+        <img src="./icons/logo.svg" alt="Flow" class="h-10 mt-1">
+      </div>
+
+      <!-- Kategori filtre chips -->
+      <div id="home-category-filter" class="flex gap-2 px-5 pb-4 overflow-x-auto hide-scrollbar">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- Haber listesi -->
+      <div id="home-news-list" class="flex flex-col px-4 gap-0">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </div>
+
+    <!-- Main Feed Screen -->
+    <div id="feed-screen" class="absolute inset-0 w-full h-full hidden flex-col">
+      <!-- Top Header (Flow) -->
+      <div id="top-header" class="w-full h-[80px] bg-[#0F0E17] flex justify-between items-end px-5 pb-2 shrink-0 z-30 transition-opacity duration-300">
+        <img src="./icons/logo.svg" alt="Flow" class="h-12 mb-2">
+        <button id="header-settings-btn" class="w-10 h-10 flex items-center justify-end text-white/60 mb-1">
+          <i class="ph ph-user-circle text-3xl"></i>
+        </button>
+      </div>
+
+      <!-- Feed Container (Scroll Snap) -->
+      <div id="feed-container" class="flex-1 overflow-y-scroll snap-y snap-mandatory hide-scrollbar" style="height: calc(100dvh - 140px);">
+        <!-- Cards will be injected here -->
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="absolute inset-0 z-30 bg-[#0F0E17] hidden flex-col pt-12 pb-[80px] px-6 overflow-y-auto hide-scrollbar">
+      <h2 class="text-2xl font-serif font-bold mb-8">Ayarlar</h2>
+      
+      <div class="mb-8">
+        <h3 class="text-sm text-white/50 mb-4 uppercase tracking-wider">Konu Tercihleri</h3>
+        <div id="settings-category-grid" class="flex flex-wrap gap-3">
+          <!-- Categories will be injected here -->
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-sm text-white/50 mb-4 uppercase tracking-wider">Uygulama</h3>
+        
+        <div class="flex items-center justify-between py-4 border-b border-white/10">
+          <span class="text-base">Bildirimler</span>
+          <button id="push-toggle" class="w-14 h-7 rounded-full relative transition-all duration-300" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);">
+            <div class="w-5 h-5 rounded-full absolute top-1 left-1 transition-transform duration-300" style="background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6)); box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8);"></div>
+          </button>
+        </div>
+        
+        <div class="flex items-center justify-between py-4 border-b border-white/10">
+          <span class="text-base">Dil</span>
+          <div class="flex rounded-full p-1" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px);">
+            <button class="btn-primary btn-white text-sm py-1.5 px-5">TR</button>
+            <button class="btn-primary text-sm py-1.5 px-5 opacity-40">EN</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-auto text-center">
+        <p class="text-xs text-white/30">Flow PWA v1.0</p>
+      </div>
+    </div>
+
+    <!-- Article Reader Overlay -->
+    <div id="article-reader" class="fixed inset-0 z-50 bg-[#0F0E17] flex flex-col transform translate-y-full transition-transform duration-300 hidden">
+      <!-- Top Header -->
+      <div class="h-[60px] bg-[#1a1825]/90 backdrop-blur-md flex items-center px-4 border-b border-white/5 flex-shrink-0 gap-2">
+        <button id="close-reader" class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-white flex-shrink-0">
+          <i class="ph ph-caret-down text-2xl"></i>
+        </button>
+        <div class="flex-1 text-center truncate px-2">
+          <span id="reader-source" class="text-xs font-bold tracking-widest text-white/50 uppercase">KAYNAK</span>
+        </div>
+        <button id="toggle-reader-mode" title="Web Görünümü" class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-white flex-shrink-0">
+          <i class="ph ph-globe text-xl"></i>
+        </button>
+        <button id="share-reader" class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-white flex-shrink-0">
+          <i class="ph ph-share-network text-xl"></i>
+        </button>
+      </div>
+
+      <div id="reader-container" class="flex-1 w-full overflow-y-auto relative bg-[#0F0E17]">
+      </div>
+    </div>
+
+    <!-- Saved Screen -->
+    <div id="saved-screen" class="hidden flex-col w-full h-full pt-12 pb-24 px-6 overflow-y-auto">
+      <h2 class="text-[32px] font-serif italic font-bold mb-8">Kaydedilenler</h2>
+      <div id="saved-container" class="flex flex-col gap-4 w-full">
+        <!-- Saved items will be injected here -->
+      </div>
+      <div id="saved-empty" class="hidden flex-col items-center justify-center mt-20 text-white/40">
+        <i class="ph ph-bookmark-simple text-5xl mb-4"></i>
+        <p class="text-sm font-medium">Henüz kaydettiğin haber yok</p>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav id="main-nav" class="fixed bottom-6 left-0 right-0 z-50 flex justify-center" id="main-nav">
+      <div class="nav-container">
+        <div class="chroma-sphere" id="nav-indicator"></div>
+        <div class="nav-item active" id="tab-home" data-index="0">
+          <i class="ph-fill ph-newspaper"></i>
+        </div>
+        <div class="nav-item" id="tab-reels" data-index="1">
+          <img src="./icons/reels-icon.svg" alt="Reels" class="h-[22px] object-contain" style="filter: brightness(0) invert(1);">
+        </div>
+        <div class="nav-item" id="tab-saved" data-index="2">
+          <i class="ph-fill ph-bookmark-simple"></i>
+        </div>
+        <div class="nav-item" id="tab-settings" data-index="3">
+          <i class="ph-fill ph-gear"></i>
+        </div>
+      </div>
+    </nav>
+
+
+
+  </div>
+
+  <script src="./app.js?v=21"></script>
+</body>
+</html>

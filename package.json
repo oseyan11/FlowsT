@@ -1,0 +1,14 @@
+{
+  "name": "flow",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check app.js",
+    "lint": "node --check server.js && node --check app.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "node-fetch": "2.6.9"
+  }
+}
