@@ -449,7 +449,7 @@ app.get('/api/page', async (req, res) => {
 });
 
 // Serve static frontend assets from root while blocking server/config internals
-app.use(['/server.js', '/package.json', '/package-lock.json', '/wrangler.toml', '/functions', '/_headers'], (_req, res) => {
+app.use(['/server.js', '/worker.js', '/build.js', '/package.json', '/package-lock.json', '/wrangler.toml', '/functions', '/_headers'], (_req, res) => {
   res.status(404).send('Not found');
 });
 app.use(express.static(__dirname));
